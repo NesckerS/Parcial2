@@ -1,0 +1,391 @@
+/* =====================================================================
+   iTECH · Paleta temática SOLARPUNK
+   ---------------------------------------------------------------------
+   Color:
+     --spk-canopy  #0f3b2e  (verde dosel, fondos oscuros / texto fuerte)
+     --spk-leaf     #4f9d69  (verde hoja, color primario / botones)
+     --spk-moss     #a8c97f  (verde musgo, acentos suaves / hover)
+     --spk-solar    #f2b134  (amarillo solar, acción principal / foco)
+     --spk-clay     #c8553d  (terracota, alertas / estado "corrompido")
+     --spk-cream    #f7f1e3  (papel cálido, fondo general)
+     --spk-glass    #e7f0e3  (panel "invernadero" translúcido)
+   Tipografía:
+     Display -> 'Fraunces' (serif orgánica, para títulos)
+     Texto   -> 'Work Sans' (humanista, para cuerpo y formularios)
+     Datos   -> 'JetBrains Mono' (utilitaria, para tablas/códigos/hash)
+   Firma visual: viñas y hojas dibujadas en SVG enmarcando tarjetas,
+   insignias de hoja verde/marchita para la auditoría de integridad.
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root {
+    --spk-canopy: #0f3b2e;
+    --spk-canopy-dark: #0a2a21;
+    --spk-leaf: #4f9d69;
+    --spk-leaf-dark: #357a4d;
+    --spk-moss: #a8c97f;
+    --spk-solar: #f2b134;
+    --spk-solar-dark: #d99a1f;
+    --spk-clay: #c8553d;
+    --spk-cream: #f7f1e3;
+    --spk-glass: #e7f0e3;
+    --spk-ink: #20301f;
+
+    --font-display: 'Fraunces', serif;
+    --font-body: 'Work Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --radius-organic: 28px 14px 28px 14px;
+    --radius-soft: 14px;
+    --shadow-leaf: 0 12px 30px -10px rgba(15, 59, 46, 0.35);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    color: var(--spk-ink);
+    background:
+        radial-gradient(circle at 12% 8%, rgba(242, 177, 52, 0.25), transparent 40%),
+        radial-gradient(circle at 90% 0%, rgba(79, 157, 105, 0.25), transparent 45%),
+        var(--spk-cream);
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+a { color: var(--spk-leaf-dark); }
+
+.page {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+}
+
+/* ---------------------------------------------------------------- */
+/* Topbar: amanecer sobre el dosel forestal                          */
+/* ---------------------------------------------------------------- */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 22px 28px;
+    margin-bottom: 34px;
+    border-radius: 0 0 32px 32px;
+    color: var(--spk-cream);
+    background: linear-gradient(120deg, var(--spk-canopy) 0%, var(--spk-leaf-dark) 55%, var(--spk-leaf) 100%);
+    box-shadow: var(--shadow-leaf);
+}
+
+.topbar__brand { display: flex; align-items: center; gap: 14px; }
+
+.topbar__leaf {
+    width: 46px;
+    height: 46px;
+    color: var(--spk-solar);
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+.topbar__eyebrow {
+    margin: 0 0 2px;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+
+.topbar__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.6rem;
+}
+
+.topbar__nav { display: flex; gap: 10px; }
+
+.topbar__link {
+    text-decoration: none;
+    color: var(--spk-canopy);
+    background: var(--spk-solar);
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.topbar__link:hover { background: var(--spk-cream); transform: translateY(-2px); }
+
+/* ---------------------------------------------------------------- */
+/* Tarjeta "invernadero" — contenedor principal con borde de viñas   */
+/* ---------------------------------------------------------------- */
+.greenhouse {
+    position: relative;
+    background: linear-gradient(180deg, #ffffff 0%, var(--spk-glass) 100%);
+    border: 2px solid var(--spk-moss);
+    border-radius: var(--radius-organic);
+    box-shadow: var(--shadow-leaf);
+    padding: 34px 32px 28px;
+    margin-bottom: 28px;
+    overflow: hidden;
+}
+
+.greenhouse::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle, var(--spk-moss) 1.5px, transparent 1.6px);
+    background-size: 26px 26px;
+    opacity: 0.18;
+}
+
+.greenhouse__title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--spk-canopy);
+    margin: 0 0 4px;
+}
+
+.greenhouse__subtitle {
+    margin: 0 0 22px;
+    color: var(--spk-leaf-dark);
+    font-size: 0.95rem;
+}
+
+/* ---------------------------------------------------------------- */
+/* Bandas de sección (equivalentes a las franjas negras de la guía)  */
+/* ---------------------------------------------------------------- */
+.section-band {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 30px 0 18px;
+    padding: 10px 16px;
+    background: var(--spk-canopy);
+    color: var(--spk-cream);
+    border-radius: var(--radius-soft);
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.section-band svg { width: 20px; height: 20px; fill: var(--spk-solar); flex-shrink: 0; }
+
+/* ---------------------------------------------------------------- */
+/* Formulario                                                        */
+/* ---------------------------------------------------------------- */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 22px;
+    position: relative;
+    z-index: 1;
+}
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field--full { grid-column: 1 / -1; }
+
+.field label {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--spk-canopy);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.field label .req { color: var(--spk-clay); }
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="tel"],
+.field input[type="number"],
+.field select,
+.field textarea {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    padding: 10px 14px;
+    border: 1.5px solid var(--spk-moss);
+    border-radius: var(--radius-soft);
+    background: #fffdf8;
+    color: var(--spk-ink);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    outline: none;
+    border-color: var(--spk-solar);
+    box-shadow: 0 0 0 3px rgba(242, 177, 52, 0.3);
+}
+
+.field textarea { resize: vertical; min-height: 80px; }
+
+.field-error {
+    color: var(--spk-clay);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.alert {
+    padding: 12px 16px;
+    border-radius: var(--radius-soft);
+    margin-bottom: 18px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.alert--error { background: #fbe5df; color: var(--spk-clay); border: 1px solid var(--spk-clay); }
+.alert--ok { background: #e3f3e0; color: var(--spk-leaf-dark); border: 1px solid var(--spk-leaf); }
+
+/* Checkboxes de temas tecnológicos — "semillero" de etiquetas */
+.chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.chip {
+    position: relative;
+}
+
+.chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+
+.chip span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--spk-leaf);
+    color: var(--spk-leaf-dark);
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: #fff;
+    transition: all 0.15s ease;
+}
+
+.chip input:checked + span {
+    background: var(--spk-leaf);
+    color: #fff;
+    box-shadow: 0 4px 12px -4px rgba(79, 157, 105, 0.6);
+}
+
+.chip input:focus-visible + span { outline: 3px solid var(--spk-solar); outline-offset: 2px; }
+
+/* Botones */
+.btn {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 12px 26px;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn--primary {
+    background: linear-gradient(120deg, var(--spk-solar) 0%, var(--spk-solar-dark) 100%);
+    color: var(--spk-canopy-dark);
+    box-shadow: 0 10px 22px -8px rgba(217, 154, 31, 0.6);
+}
+
+.btn--primary:hover { transform: translateY(-2px); }
+
+.btn--secondary {
+    background: var(--spk-canopy);
+    color: var(--spk-cream);
+}
+
+.btn--secondary:hover { background: var(--spk-canopy-dark); }
+
+.form-actions { margin-top: 26px; display: flex; justify-content: flex-end; }
+
+/* ---------------------------------------------------------------- */
+/* Reporte / tabla                                                   */
+/* ---------------------------------------------------------------- */
+.table-wrap { overflow-x: auto; border-radius: var(--radius-soft); border: 1px solid var(--spk-moss); }
+
+table.report {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    background: #fff;
+}
+
+table.report thead th {
+    background: var(--spk-canopy);
+    color: var(--spk-cream);
+    text-align: left;
+    padding: 10px 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+table.report tbody td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--spk-glass);
+    vertical-align: top;
+}
+
+table.report tbody tr:nth-child(even) { background: #fbfaf4; }
+table.report tbody tr:hover { background: var(--spk-glass); }
+
+/* Insignias de integridad: hoja verde = validado, hoja marchita = vulnerado */
+.badge-leaf {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.75rem;
+    font-family: var(--font-body);
+}
+
+.badge-leaf--ok { background: #e3f3e0; color: var(--spk-leaf-dark); }
+.badge-leaf--bad { background: #fbe5df; color: var(--spk-clay); }
+.badge-leaf svg { width: 14px; height: 14px; fill: currentColor; }
+
+.toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 12px; flex-wrap: wrap; }
+.toolbar__count { color: var(--spk-leaf-dark); font-weight: 600; font-size: 0.9rem; }
+
+/* ---------------------------------------------------------------- */
+/* Footer: sol naciente                                              */
+/* ---------------------------------------------------------------- */
+.sitefooter {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 28px;
+    margin-top: 30px;
+    border-radius: 32px 32px 0 0;
+    background: var(--spk-canopy);
+    color: var(--spk-cream);
+}
+
+.sitefooter__sun { width: 40px; height: 40px; color: var(--spk-solar); fill: currentColor; flex-shrink: 0; }
+.sitefooter__text p { margin: 0; }
+.sitefooter__contact { font-size: 0.8rem; opacity: 0.8; margin-top: 3px !important; }
+
+/* ---------------------------------------------------------------- */
+/* Responsive                                                        */
+/* ---------------------------------------------------------------- */
+@media (max-width: 720px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .topbar { border-radius: 0 0 22px 22px; padding: 18px; }
+    .greenhouse { padding: 24px 18px; }
+}
